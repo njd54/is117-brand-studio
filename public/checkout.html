@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Complete your fictional UNBOUND demo order."
+    />
+
+    <title>UNBOUND — Demo Checkout</title>
+
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="shop.js" defer></script>
+  </head>
+
+  <body class="checkout-page">
+    <a class="skip-link" href="#main"> Skip to content </a>
+
+    <aside class="starter-notice" aria-label="Brand message">
+      <span>
+        <strong>NO RULES. NO LIMITS.</strong>
+        Your style. Your identity. Your way.
+      </span>
+
+      <a href="index.html">Continue shopping ↗</a>
+    </aside>
+
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="UNBOUND storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/unbound-logo.svg"
+          alt="UNBOUND"
+          width="175"
+          height="36"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"> Layout A </a>
+
+        <a class="nav-link" href="layout-b.html"> Layout B </a>
+
+        <a class="nav-link" href="checkout.html" aria-current="page">
+          Checkout
+        </a>
+
+        <a class="nav-link" href="orders.html"> Orders </a>
+      </nav>
+
+      <a class="bag-link" href="#order-summary">
+        Demo bag
+        <span id="bag-count" class="bag-count">0</span>
+      </a>
+    </header>
+
+    <main id="main" class="wrap">
+      <!-- CHECKOUT INTRODUCTION -->
+
+      <section class="checkout-heading">
+        <p class="eyebrow">UNBOUND / DEMO CHECKOUT</p>
+
+        <h1>MAKE IT<br />YOUR OWN.</h1>
+
+        <p class="product-intro">
+          Review your selection and complete your fictional UNBOUND order.
+        </p>
+
+        <p class="demo-disclaimer">
+          This is a classroom demonstration. No actual purchases, payments, or
+          shipments will occur. Use fictional information only. Customer
+          information is not saved or transmitted.
+        </p>
+      </section>
+
+      <div class="checkout-grid">
+        <!-- CUSTOMER INFORMATION -->
+
+        <section class="checkout-panel" aria-labelledby="customer-title">
+          <p class="eyebrow">STEP 01 / CUSTOMER INFORMATION</p>
+
+          <h2 id="customer-title">YOUR DETAILS.</h2>
+
+          <p class="field-help">
+            All fields are required. Enter fictional information for
+            demonstration purposes.
+          </p>
+
+          <form id="checkout-form" class="checkout-form" autocomplete="off">
+            <div class="checkout-field">
+              <label for="customer-name"> Full name </label>
+
+              <input
+                id="customer-name"
+                type="text"
+                placeholder="Demo Customer"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="checkout-field">
+              <label for="customer-email"> Email address </label>
+
+              <input
+                id="customer-email"
+                type="email"
+                placeholder="demo@example.com"
+                maxlength="150"
+                required
+              />
+            </div>
+
+            <div class="checkout-field">
+              <label for="customer-address"> Street address </label>
+
+              <input
+                id="customer-address"
+                type="text"
+                placeholder="123 Demo Street"
+                maxlength="150"
+                required
+              />
+            </div>
+
+            <div class="checkout-field">
+              <label for="customer-city"> City </label>
+
+              <input
+                id="customer-city"
+                type="text"
+                placeholder="Demo City"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="checkout-field">
+              <label for="customer-state"> State </label>
+
+              <input
+                id="customer-state"
+                type="text"
+                placeholder="NJ"
+                maxlength="50"
+                required
+              />
+            </div>
+
+            <div class="checkout-field">
+              <label for="customer-zip"> ZIP code </label>
+
+              <input
+                id="customer-zip"
+                type="text"
+                inputmode="numeric"
+                placeholder="00000"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                title="Enter a five-digit ZIP code"
+                required
+              />
+            </div>
+
+            <!-- DEMO CONFIRMATION -->
+
+            <div class="checkout-confirmation">
+              <label>
+                <input id="demo-confirmation" type="checkbox" required />
+
+                I understand that this is a fictional order and no payment will
+                be processed.
+              </label>
+            </div>
+
+            <button
+              id="place-order"
+              class="button button-primary"
+              type="submit"
+              disabled
+            >
+              Place demo order
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <p class="field-help">
+              No credit card or payment information is required.
+            </p>
+          </form>
+        </section>
+
+        <!-- ORDER SUMMARY -->
+
+        <section
+          id="order-summary"
+          class="checkout-panel"
+          aria-labelledby="summary-title"
+        >
+          <p class="eyebrow">STEP 02 / ORDER SUMMARY</p>
+
+          <h2 id="summary-title">YOUR ORDER.</h2>
+
+          <img
+            class="checkout-product-image"
+            src="assets/white-shirt.svg"
+            alt="Plain white UNBOUND demo T-shirt"
+            width="800"
+            height="880"
+          />
+
+          <h3>UNBOUND — Everyday White Tee</h3>
+
+          <p class="field-help">$28.00 per shirt / Fictional demo price</p>
+
+          <ul id="checkout-items" class="bag-items"></ul>
+
+          <div class="purchase-summary">
+            <span>Demo shipping</span>
+
+            <strong>$0.00</strong>
+          </div>
+
+          <div class="purchase-summary">
+            <span>Demo tax</span>
+
+            <strong>$0.00</strong>
+          </div>
+
+          <div class="purchase-summary order-total">
+            <span>Order total</span>
+
+            <strong id="checkout-total" aria-live="polite"> $0.00 </strong>
+          </div>
+
+          <p class="field-help">
+            Shipping and tax are set to zero for this classroom demonstration.
+          </p>
+
+          <a class="button button-secondary" href="index.html#demo-bag">
+            Return to demo bag ↗
+          </a>
+        </section>
+      </div>
+
+      <!-- ORDER RESULT -->
+
+      <section
+        class="bag-section checkout-result"
+        aria-labelledby="result-title"
+      >
+        <div>
+          <p class="eyebrow">STEP 03 / ORDER CONFIRMATION</p>
+
+          <h2 id="result-title">ORDER STATUS.</h2>
+        </div>
+
+        <div class="bag-details">
+          <p
+            id="checkout-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your order confirmation will appear here after you complete the demo
+            checkout.
+          </p>
+
+          <p>
+            Completed demo orders are saved locally in your browser. You can
+            view your order reference, selected sizes, quantities, and total in
+            your order history.
+          </p>
+
+          <a class="button button-primary" href="orders.html">
+            View order history ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        UNBOUND
+        <span class="footer-separator"> / </span>
+        EST. 2026
+      </p>
+
+      <p class="footer-tagline">WEAR YOUR OWN WAY.</p>
+
+      <a href="styleguide.html"> Brand style guide ↗ </a>
+    </footer>
+  </body>
+</html>

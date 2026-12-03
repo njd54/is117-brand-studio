@@ -223,7 +223,8 @@ p + p {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   margin-inline: auto;
 }
 
@@ -405,6 +406,27 @@ legend {
 .size-option {
   position: relative;
   cursor: pointer;
+}
+
+#quantity,
+.checkout-field input {
+  border: 2px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  padding: 0.7rem 0.85rem;
+  min-height: 44px;
+  border-radius: 0;
+}
+
+.checkout-field input {
+  width: 100%;
+}
+
+.checkout-confirmation input {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-accent);
 }
 
 .size-option input {
@@ -1390,5 +1412,259 @@ legend {
 
   .starter-notice strong {
     display: inline-block;
+  }
+}
+
+/* UNBOUND — Build A/B and shared demo purchasing */
+
+/* Quantity selection */
+
+.quantity-field {
+  margin-top: 1.25rem;
+}
+
+.quantity-field label,
+.checkout-field label {
+  display: block;
+  font-weight: 750;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+#quantity {
+  width: 8rem;
+  max-width: 100%;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Product and bag totals */
+
+.purchase-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-line);
+  margin-top: 0.75rem;
+}
+
+.purchase-summary strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--color-soft);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+/* Layout B — Purchase-first storefront */
+
+.layout-b .product-section {
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: 2rem 3rem;
+}
+
+.layout-b .product-information {
+  max-width: none;
+  padding-top: 0;
+}
+
+.checkout-heading h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.layout-b .product-information h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  margin-top: 0.75rem;
+}
+
+.layout-b .product-intro {
+  margin-top: 0.75rem;
+}
+
+.layout-b .price-row {
+  margin-block: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+.layout-b .product-form {
+  background: var(--color-white);
+  border: 2px solid var(--color-ink);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.layout-b .product-visual {
+  transform: none;
+  box-shadow: 6px 6px 0 var(--color-accent);
+}
+
+.layout-b .shirt-image {
+  max-height: 420px;
+}
+
+.layout-b .product-description {
+  margin-top: 1.25rem;
+}
+
+/* Checkout page */
+
+.checkout-heading {
+  padding-block: 2.5rem;
+}
+
+.checkout-heading .demo-disclaimer {
+  max-width: 650px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.checkout-panel {
+  min-width: 0;
+  background: var(--color-white);
+  border: 2px solid var(--color-ink);
+  padding: clamp(1rem, 3vw, 2rem);
+  box-shadow: 6px 6px 0 var(--color-accent);
+}
+
+.checkout-panel h2 {
+  margin-block: 0.5rem 1rem;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+}
+
+.checkout-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.checkout-confirmation label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.checkout-product-image {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  background: var(--color-soft);
+  margin-bottom: 1rem;
+}
+
+.order-total {
+  border-top: 2px solid var(--color-ink);
+  margin-bottom: 1rem;
+}
+
+/* Order confirmation */
+
+.checkout-result .bag-message {
+  overflow-wrap: anywhere;
+  font-weight: 750;
+  margin-bottom: 1rem;
+}
+
+.checkout-result .button {
+  margin-top: 1rem;
+}
+
+/* Order history */
+
+.orders-panel {
+  margin-bottom: 3rem;
+}
+
+.order-history {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.order-history article {
+  border: 2px solid var(--color-ink);
+  border-left: 6px solid var(--color-accent);
+  padding: 1rem;
+  background: var(--color-paper);
+  overflow-wrap: anywhere;
+}
+
+.order-history article h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 0.5rem;
+}
+
+.order-history article p {
+  font-weight: 750;
+}
+
+.order-history article ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+/* Optional personal style selection */
+
+.personal-style-choices .size-options {
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+}
+
+/* Mobile responsiveness */
+
+@media (width <= 760px) {
+  .layout-b .product-section,
+  .checkout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout-b .product-visual {
+    max-width: 420px;
+  }
+
+  .layout-b .shirt-image {
+    max-height: 320px;
+  }
+
+  .checkout-actions .button {
+    width: 100%;
+  }
+
+  .checkout-panel {
+    box-shadow: 4px 4px 0 var(--color-accent);
+  }
+
+  .main-nav {
+    gap: 0.25rem 0.85rem;
   }
 }

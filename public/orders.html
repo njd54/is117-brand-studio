@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="View your completed UNBOUND demo orders and order references."
+    />
+
+    <title>UNBOUND — Order History</title>
+
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="shop.js" defer></script>
+  </head>
+
+  <body class="orders-page">
+    <a class="skip-link" href="#main"> Skip to content </a>
+
+    <aside class="starter-notice" aria-label="Brand message">
+      <span>
+        <strong>NO RULES. NO LIMITS.</strong>
+        Your style. Your identity. Your way.
+      </span>
+
+      <a href="index.html"> Continue shopping ↗ </a>
+    </aside>
+
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="UNBOUND storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/unbound-logo.svg"
+          alt="UNBOUND"
+          width="175"
+          height="36"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"> Layout A </a>
+
+        <a class="nav-link" href="layout-b.html"> Layout B </a>
+
+        <a class="nav-link" href="checkout.html"> Checkout </a>
+
+        <a class="nav-link" href="orders.html" aria-current="page"> Orders </a>
+      </nav>
+
+      <a class="bag-link" href="index.html#demo-bag">
+        Demo bag
+        <span id="bag-count" class="bag-count">0</span>
+      </a>
+    </header>
+
+    <main id="main" class="wrap">
+      <!-- ORDER HISTORY INTRODUCTION -->
+
+      <section class="checkout-heading">
+        <p class="eyebrow">UNBOUND / ORDER HISTORY</p>
+
+        <h1>YOUR STYLE.<br />YOUR ORDERS.</h1>
+
+        <p class="product-intro">Review your completed UNBOUND demo orders.</p>
+
+        <p class="muted">
+          Each completed order includes a unique reference, order date, selected
+          sizes, quantities, and total price.
+        </p>
+
+        <p class="demo-disclaimer">
+          This is a classroom demonstration. All orders are fictional. No
+          payments, shipments, or actual purchases occur.
+        </p>
+      </section>
+
+      <!-- SAVED ORDERS -->
+
+      <section
+        class="checkout-panel orders-panel"
+        aria-labelledby="history-title"
+      >
+        <p class="eyebrow">YOUR DEMO PURCHASES</p>
+
+        <h2 id="history-title">ORDER HISTORY.</h2>
+
+        <p class="field-help">
+          Completed orders are stored locally in your browser and remain
+          available after refreshing this page.
+        </p>
+
+        <div id="order-history" class="order-history" aria-live="polite">
+          <p>Loading demo orders...</p>
+        </div>
+
+        <noscript>
+          <p class="field-error">
+            JavaScript must be enabled to display your saved demo orders.
+          </p>
+        </noscript>
+      </section>
+
+      <!-- STORAGE INFORMATION -->
+
+      <section class="bag-section" aria-labelledby="storage-title">
+        <div>
+          <p class="eyebrow">LOCAL STORAGE / DEMO DATA</p>
+
+          <h2 id="storage-title">YOUR ORDERS.<br />YOUR BROWSER.</h2>
+        </div>
+
+        <div class="bag-details">
+          <p>
+            UNBOUND uses browser localStorage to preserve completed demo orders.
+          </p>
+
+          <p>
+            Both storefront layouts share the same demo bag, checkout process,
+            and order history when accessed from the same website and browser.
+          </p>
+
+          <p>
+            Customer names, email addresses, shipping addresses, and payment
+            information are not stored.
+          </p>
+
+          <p class="field-help">
+            Clearing your browser's website data will remove your saved demo
+            orders. Orders are not synchronized across different browsers or
+            devices.
+          </p>
+        </div>
+      </section>
+
+      <!-- RETURN TO STOREFRONT -->
+
+      <section class="starter-next" aria-labelledby="shopping-title">
+        <p class="eyebrow">ONE BRAND / TWO EXPERIENCES</p>
+
+        <h2 id="shopping-title">KEEP EXPRESSING<br />YOURSELF.</h2>
+
+        <div>
+          <p>
+            Continue exploring UNBOUND using either of our storefront layouts.
+            Both versions offer the same product, pricing, and demo purchasing
+            experience.
+          </p>
+
+          <div class="checkout-actions">
+            <a class="button button-primary" href="index.html">
+              Shop Layout A ↗
+            </a>
+
+            <a class="button button-secondary" href="layout-b.html">
+              Shop Layout B ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        UNBOUND
+        <span class="footer-separator"> / </span>
+        EST. 2026
+      </p>
+
+      <p class="footer-tagline">WEAR YOUR OWN WAY.</p>
+
+      <a href="styleguide.html"> Brand style guide ↗ </a>
+    </footer>
+  </body>
+</html>

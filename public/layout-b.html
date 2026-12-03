@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="UNBOUND purchase-first storefront. Explore the everyday white tee and customize your demo order."
+    />
+
+    <title>UNBOUND — Layout B</title>
+
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="shop.js" defer></script>
+  </head>
+
+  <body class="layout-b">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="starter-notice" aria-label="Brand message">
+      <span>
+        <strong>NO RULES. NO LIMITS.</strong>
+        Your style. Your identity. Your way.
+      </span>
+
+      <a href="index.html">View Layout A ↗</a>
+    </aside>
+
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="UNBOUND storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/unbound-logo.svg"
+          alt="UNBOUND"
+          width="175"
+          height="36"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"> Layout A </a>
+
+        <a class="nav-link" href="layout-b.html" aria-current="page">
+          Layout B
+        </a>
+
+        <a class="nav-link" href="styleguide.html"> Style guide </a>
+
+        <a class="nav-link" href="studio.html"> Studio </a>
+
+        <a class="nav-link" href="orders.html"> Orders </a>
+      </nav>
+
+      <a class="bag-link" href="#demo-bag">
+        Demo bag
+        <span id="bag-count" class="bag-count">0</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <!-- PURCHASE-FIRST PRODUCT SECTION -->
+
+      <section
+        class="product-section wrap purchase-first"
+        aria-labelledby="product-title"
+      >
+        <div class="product-information">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            UNBOUND / COLLECTION 001
+          </p>
+
+          <h1 id="product-title">WEAR YOUR<br />OWN WAY.</h1>
+
+          <p class="product-intro">
+            One essential. Endless ways to express yourself.
+          </p>
+
+          <div class="price-row">
+            <p class="price">$28 <span>USD</span></p>
+            <span class="micro-label"> Fictional demo price </span>
+          </div>
+
+          <form id="product-form" class="product-form" novalidate>
+            <!-- SIZE SELECTION -->
+
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+
+              <p id="size-help" class="field-help">
+                Available demo sizes: S, M, L, and XL.
+              </p>
+
+              <div class="size-options">
+                <label class="size-option">
+                  <input type="radio" name="size" value="S" />
+                  <span>S</span>
+                </label>
+
+                <label class="size-option">
+                  <input type="radio" name="size" value="M" />
+                  <span>M</span>
+                </label>
+
+                <label class="size-option">
+                  <input type="radio" name="size" value="L" />
+                  <span>L</span>
+                </label>
+
+                <label class="size-option">
+                  <input type="radio" name="size" value="XL" />
+                  <span>XL</span>
+                </label>
+              </div>
+
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+
+            <!-- QUANTITY SELECTION -->
+
+            <div class="quantity-field">
+              <label for="quantity">
+                <strong>Quantity</strong>
+              </label>
+
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="99"
+                step="1"
+                value="1"
+                required
+                aria-describedby="quantity-help quantity-error"
+              />
+
+              <p id="quantity-help" class="field-help">
+                Enter a whole number between 1 and 99.
+              </p>
+
+              <p id="quantity-error" class="field-error" role="alert" hidden>
+                Enter a valid quantity between 1 and 99.
+              </p>
+            </div>
+
+            <!-- PRODUCT TOTAL -->
+
+            <div class="purchase-summary">
+              <span>Product total</span>
+
+              <strong id="product-total" aria-live="polite"> $28.00 </strong>
+            </div>
+
+            <button class="button button-primary add-button" type="submit">
+              Add to demo bag
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <p class="demo-disclaimer">
+            This is a classroom demonstration using fictional product data. No
+            actual purchases or payments are processed. Use fictional
+            information only during demo checkout.
+          </p>
+
+          <p class="muted product-description">
+            A white tee can be an everyday basic—or the starting point for a
+            look that's entirely yours. Wear it with jeans for class, layer it
+            for a streetwear fit, or build your own combination. UNBOUND's $28
+            demo price reflects its proposed expressive brand positioning, not a
+            claim of better materials or quality than lower-priced basics.
+          </p>
+
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+
+            <div>
+              <dt>Brand identity</dt>
+              <dd>UNBOUND / Independent streetwear</dd>
+            </div>
+
+            <div>
+              <dt>Product claims</dt>
+              <dd>None supplied</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="product-visual">
+          <div class="visual-label">
+            <span>001 / UNBOUND ESSENTIALS</span>
+            <span>EXPRESS YOURSELF</span>
+          </div>
+
+          <img
+            class="shirt-image"
+            src="assets/white-shirt.svg"
+            alt="Plain white, unbranded short-sleeved T-shirt"
+            width="800"
+            height="880"
+            fetchpriority="high"
+          />
+
+          <div class="image-caption">
+            <span>ONE TEE. INFINITE POSSIBILITIES.</span>
+            <span aria-hidden="true">↙</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO BAG -->
+
+      <section
+        id="demo-bag"
+        class="bag-section wrap"
+        aria-labelledby="bag-title"
+      >
+        <div>
+          <p class="eyebrow">YOUR STYLE. YOUR CHOICE.</p>
+
+          <h2 id="bag-title">YOUR DEMO BAG.</h2>
+        </div>
+
+        <div class="bag-details">
+          <p
+            id="bag-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your demo bag is empty. Choose a size to try it.
+          </p>
+
+          <ul id="bag-items" class="bag-items"></ul>
+
+          <div class="purchase-summary">
+            <span>Bag total</span>
+
+            <strong id="bag-total" aria-live="polite"> $0.00 </strong>
+          </div>
+
+          <div class="checkout-actions">
+            <a
+              id="checkout-link"
+              class="button button-primary"
+              href="checkout.html"
+              aria-disabled="true"
+            >
+              Continue to demo checkout ↗
+            </a>
+
+            <button id="clear-bag" class="text-button" type="button" disabled>
+              Empty demo bag
+            </button>
+
+            <a href="orders.html"> View order history </a>
+          </div>
+
+          <p class="field-help">
+            Your demo bag and completed order history are saved locally in your
+            browser. No real payment or personal information is stored.
+          </p>
+        </div>
+      </section>
+
+      <!-- FREE STYLE ADVICE -->
+
+      <section class="bag-section wrap" aria-labelledby="style-tips-title">
+        <div>
+          <p class="eyebrow">FREE STYLE NOTES / NO PURCHASE NEEDED</p>
+
+          <h2 id="style-tips-title">ONE TEE.<br />THREE WAYS.</h2>
+        </div>
+
+        <div class="bag-details">
+          <p>Make the white tee your own with these optional outfit ideas:</p>
+
+          <ul>
+            <li>
+              <strong>Campus casual:</strong>
+              pair it with straight-leg jeans and sneakers.
+            </li>
+
+            <li>
+              <strong>Layered streetwear:</strong>
+              wear it under an open overshirt with loose trousers.
+            </li>
+
+            <li>
+              <strong>Clean contrast:</strong>
+              combine it with dark pants and simple accessories.
+            </li>
+          </ul>
+
+          <p class="field-help">
+            These are styling suggestions, not product performance or fit
+            claims. You can use them without adding anything to your bag.
+          </p>
+        </div>
+      </section>
+
+      <!-- OPTIONAL PERSONAL STYLE -->
+
+      <section class="bag-section wrap" aria-labelledby="style-choice-title">
+        <div>
+          <p class="eyebrow">YOUR LOOK / YOUR DECISION</p>
+
+          <h2 id="style-choice-title">WHAT'S YOUR<br />STYLE?</h2>
+        </div>
+
+        <div class="bag-details">
+          <p>
+            Pick a direction to imagine how you might style the tee. This is
+            optional and doesn't change your product or bag.
+          </p>
+
+          <fieldset
+            class="personal-style-choices"
+            aria-describedby="style-choice-help"
+          >
+            <legend>Choose a style direction</legend>
+
+            <div class="size-options">
+              <label class="size-option">
+                <input type="radio" name="personal-style" value="Minimal" />
+                <span>Minimal</span>
+              </label>
+
+              <label class="size-option">
+                <input type="radio" name="personal-style" value="Layered" />
+                <span>Layered</span>
+              </label>
+
+              <label class="size-option">
+                <input type="radio" name="personal-style" value="Bold" />
+                <span>Bold</span>
+              </label>
+
+              <label class="size-option">
+                <input type="radio" name="personal-style" value="Mixed" />
+                <span>Mixed</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p id="style-choice-help" class="field-help">
+            No selection is required. Your choice stays on this page and is not
+            submitted or saved.
+          </p>
+
+          <p class="field-help">
+            Your style is yours to define—there is no wrong answer.
+          </p>
+        </div>
+      </section>
+
+      <!-- BRAND INFORMATION -->
+
+      <section class="starter-next wrap" aria-labelledby="next-title">
+        <p class="eyebrow">MORE THAN JUST A T-SHIRT</p>
+
+        <h2 id="next-title">BREAK THE MOLD.<br />DEFINE YOURSELF.</h2>
+
+        <div>
+          <p>
+            Your identity isn't defined by trends. UNBOUND celebrates
+            individuality through everyday streetwear. One simple essential,
+            styled your way. Explore our
+            <a href="styleguide.html">design identity</a>.
+          </p>
+
+          <a class="button button-secondary" href="studio.html">
+            EXPLORE THE BRAND ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- BUILD A/B COMPARISON -->
+
+      <section class="bag-section wrap" aria-labelledby="comparison-title">
+        <div>
+          <p class="eyebrow">IS117 / BUILD A/B</p>
+
+          <h2 id="comparison-title">TWO LAYOUTS.<br />ONE BRAND.</h2>
+        </div>
+
+        <div class="bag-details">
+          <p>
+            Layout B prioritizes purchasing controls, product pricing, size
+            selection, quantity, and access to the demo bag.
+          </p>
+
+          <p>
+            Layout A emphasizes product imagery, brand identity, and product
+            discovery. Both versions use the same product, pricing, and
+            purchasing functionality.
+          </p>
+
+          <a class="button button-secondary" href="index.html">
+            View Layout A ↗
+          </a>
+
+          <p>
+            <a
+              href="https://github.com/njd54/is117-brand-studio/blob/main/docs/build-ab.md"
+            >
+              View Build A/B project record
+            </a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        UNBOUND
+        <span class="footer-separator"> / </span>
+        EST. 2026
+      </p>
+
+      <p class="footer-tagline">WEAR YOUR OWN WAY.</p>
+
+      <a href="styleguide.html"> Brand style guide ↗ </a>
+    </footer>
+  </body>
+</html>
