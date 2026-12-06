@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const PRICE = 2800; // Price in cents ($28.00)
+  const PRICE = 2800;
   const sizes = ["S", "M", "L", "XL"];
   const key = "unbound-demo-v1";
 
@@ -41,8 +41,10 @@
   const save = (next) => {
     try {
       localStorage.setItem(key, JSON.stringify(next));
+
       state = next;
       storageError = false;
+
       return true;
     } catch {
       storageError = true;
@@ -239,6 +241,72 @@
     }
   });
 
+  // Review 4: Respect reduced-motion preferences
+  const scrollBehavior = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+
+  // Review 4: Focus and reveal important information
+  const reveal = (element) => {
+    if (!element) return;
+
+    element.focus({
+      preventScroll: true,
+    });
+
+    element.scrollIntoView({
+      behavior: scrollBehavior(),
+      block: "start",
+    });
+  };
+
+  // Review 4: Generate a direct saved-order link
+  const orderLink = (reference) =>
+    `orders.html#${encodeURIComponent(reference)}`;
+
+  // Review 4: Display successful checkout confirmation
+  const showConfirmation = (order) => {
+    const panel = $("order-success");
+    const result = $("checkout-result");
+    const savedOrderLink = $("view-saved-order");
+
+    setText(
+      "checkout-status",
+      `Demo order placed. Reference: ${order.reference}. ` +
+        `Total: ${money(order.total)}. No payment was taken.`,
+    );
+
+    setText("confirmation-reference", order.reference);
+
+    setText("confirmation-total", money(order.total));
+
+    const quantity = order.items.reduce((sum, item) => sum + item.quantity, 0);
+
+    setText("confirmation-quantity", String(quantity));
+
+    if (savedOrderLink) {
+      savedOrderLink.href = orderLink(order.reference);
+    }
+
+    if (panel) {
+      panel.hidden = false;
+    }
+
+    if (result) {
+      result.classList.add("order-complete");
+    }
+
+    reveal($("confirmation-heading") || result);
+  };
+
+  // Display checkout errors
+  const checkoutError = (value) => {
+    setText("checkout-status", value);
+
+    reveal($("checkout-status"));
+  };
+
   // Demo checkout
   const checkout = $("checkout-form");
 
@@ -250,23 +318,25 @@
     }
 
     if (!count()) {
-      setText("checkout-status", "Your demo bag is empty.");
+      checkoutError("Your demo bag is empty.");
       return;
     }
 
     // Generate a unique order reference
     const reference = `UB-${
-      crypto.randomUUID
-        ? crypto.randomUUID()
+      typeof globalThis.crypto?.randomUUID === "function"
+        ? globalThis.crypto.randomUUID()
         : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)
     }`;
 
     const order = {
       reference,
       date: new Date().toISOString(),
+
       items: state.bag.map((item) => ({
         ...item,
       })),
+
       total: total(),
     };
 
@@ -277,7 +347,7 @@
         orders: [order, ...state.orders],
       })
     ) {
-      setText("checkout-status", storageMessage);
+      checkoutError(storageMessage);
       return;
     }
 
@@ -285,11 +355,8 @@
 
     renderBag();
 
-    setText(
-      "checkout-status",
-      `Demo order placed. Reference: ${reference}. ` +
-        `Total: ${money(order.total)}. No payment was taken.`,
-    );
+    // Review 4: Display the saved order confirmation
+    showConfirmation(order);
   });
 
   // Display persistent order history
@@ -308,6 +375,13 @@
 
     state.orders.forEach((order) => {
       const article = document.createElement("article");
+
+      // Review 4: Allow direct navigation to a saved order
+      article.id = order.reference;
+
+      article.classList.add("saved-order");
+
+      article.tabIndex = -1;
 
       const heading = document.createElement("h3");
 
@@ -331,8 +405,38 @@
       });
 
       article.append(heading, details, list);
+
       history.append(article);
     });
+
+    // Review 4: Locate the order linked from checkout
+    const highlightSavedOrder = () => {
+      history.querySelectorAll(".saved-order-highlight").forEach((element) => {
+        element.classList.remove("saved-order-highlight");
+      });
+
+      if (!window.location.hash) return;
+
+      let reference;
+
+      try {
+        reference = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        return;
+      }
+
+      const selectedOrder = document.getElementById(reference);
+
+      if (selectedOrder && history.contains(selectedOrder)) {
+        selectedOrder.classList.add("saved-order-highlight");
+
+        reveal(selectedOrder);
+      }
+    };
+
+    window.addEventListener("hashchange", highlightSavedOrder);
+
+    requestAnimationFrame(highlightSavedOrder);
   }
 
   // Initialize page information
@@ -340,6 +444,7 @@
 
   if (storageError) {
     message(storageMessage);
+
     setText("checkout-status", storageMessage);
   } else if (count()) {
     message(

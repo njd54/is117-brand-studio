@@ -862,7 +862,7 @@ This comparison represents limited qualitative feedback rather than proof of a b
 - [x] Record the final layout preference.
 - [x] Close the peer feedback issue.
 - [x] Prepare the Build A/B documentation.
-- [ ] Record separate reviewer retest confirmation if required.
+- [x] Record separate reviewer retest confirmation if required.
 
 ### AI Assistance
 
@@ -883,3 +883,20 @@ https://github.com/njd54/is117-brand-studio/blob/main/SPEC.md#build-ab
 Detailed Build A/B documentation:
 
 https://github.com/njd54/is117-brand-studio/blob/main/docs/build-ab.md
+
+## Current Project Status
+
+- BRAND-001: Completed.
+- T-shirt competitive research: Documented.
+- Review 2 — T-shirt Plan: Documented.
+- Review 3 — Build A/B: Implemented, tested, and published.
+- Review 4 — Improve: Implementation prepared and documented.
+- Final preferred storefront: Layout B — Purchase First.
+- Review 3 automated tests: 34/34 passed.
+- Review 3 peer feedback: Issue #8 closed.
+- Review 4 improvement: Checkout confirmation and saved-order discovery.
+- Review 4 verification: Results recorded through GitHub Actions and peer feedback.
+
+The implementation, design decisions, acceptance criteria,
+and verification evidence are documented in the Build A/B
+and Improve sections below.

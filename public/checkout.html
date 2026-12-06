@@ -224,13 +224,11 @@
 
           <div class="purchase-summary">
             <span>Demo shipping</span>
-
             <strong>$0.00</strong>
           </div>
 
           <div class="purchase-summary">
             <span>Demo tax</span>
-
             <strong>$0.00</strong>
           </div>
 
@@ -250,9 +248,10 @@
         </section>
       </div>
 
-      <!-- ORDER RESULT -->
+      <!-- REVIEW 4: IMPROVED ORDER CONFIRMATION -->
 
       <section
+        id="checkout-result"
         class="bag-section checkout-result"
         aria-labelledby="result-title"
       >
@@ -263,26 +262,111 @@
         </div>
 
         <div class="bag-details">
+          <!-- LIVE CHECKOUT STATUS -->
+
           <p
             id="checkout-status"
             class="bag-message"
             role="status"
             aria-live="polite"
             aria-atomic="true"
+            tabindex="-1"
           >
             Your order confirmation will appear here after you complete the demo
             checkout.
           </p>
 
-          <p>
-            Completed demo orders are saved locally in your browser. You can
-            view your order reference, selected sizes, quantities, and total in
-            your order history.
-          </p>
+          <!-- SUCCESS PANEL -->
 
-          <a class="button button-primary" href="orders.html">
-            View order history ↗
-          </a>
+          <div id="order-success" class="order-success" hidden>
+            <p class="confirmation-badge">DEMO ORDER CONFIRMED</p>
+
+            <h3
+              id="confirmation-heading"
+              class="confirmation-heading"
+              tabindex="-1"
+            >
+              ORDER SUCCESSFULLY PLACED.
+            </h3>
+
+            <p class="confirmation-intro">
+              Your fictional UNBOUND order has been saved. No payment was taken.
+            </p>
+
+            <!-- SAVED ORDER DETAILS -->
+
+            <dl class="confirmation-details">
+              <div class="confirmation-detail reference-detail">
+                <dt>Order reference</dt>
+
+                <dd id="confirmation-reference">—</dd>
+              </div>
+
+              <div class="confirmation-detail">
+                <dt>Total quantity</dt>
+
+                <dd id="confirmation-quantity">0</dd>
+              </div>
+
+              <div class="confirmation-detail">
+                <dt>Saved order total</dt>
+
+                <dd id="confirmation-total">$0.00</dd>
+              </div>
+            </dl>
+
+            <!-- PERSISTENCE INFORMATION -->
+
+            <div class="confirmation-notice">
+              <h4>YOUR ORDER IS SAVED.</h4>
+
+              <p>
+                Your order reference, selected sizes, quantities, and total are
+                stored locally in this browser.
+              </p>
+
+              <p>
+                You can reload the page or return to your order history using
+                the same browser. Your saved order remains available unless
+                browser storage is cleared.
+              </p>
+
+              <p>
+                Your customer information is not included in the saved order.
+              </p>
+            </div>
+
+            <!-- DIRECT SAVED ORDER NAVIGATION -->
+
+            <div class="confirmation-actions">
+              <a
+                id="view-saved-order"
+                class="button button-primary"
+                href="orders.html"
+              >
+                View saved order
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a class="button button-secondary" href="layout-b.html">
+                Continue shopping
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- GENERAL ORDER HISTORY ACCESS -->
+
+          <div class="order-history-access">
+            <p>
+              Looking for a previous demo order? Visit your order history to
+              view saved references, selected sizes, quantities, and totals.
+            </p>
+
+            <a class="button button-secondary" href="orders.html">
+              View all saved orders ↗
+            </a>
+          </div>
         </div>
       </section>
     </main>

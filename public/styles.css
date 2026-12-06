@@ -1668,3 +1668,278 @@ input[aria-invalid="true"] {
     gap: 0.25rem 0.85rem;
   }
 }
+/* ==========================================
+   UNBOUND — REVIEW 4: IMPROVE
+   Checkout confirmation and saved order discovery
+   ========================================== */
+
+.checkout-result {
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  scroll-margin-top: 1.5rem;
+}
+
+.checkout-result > *,
+.checkout-result .bag-details {
+  min-width: 0;
+}
+
+.checkout-result.order-complete {
+  border-top-color: var(--color-accent);
+}
+
+/* Successful order confirmation */
+
+.order-success {
+  background: var(--color-white);
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-block: 1.5rem;
+  min-width: 0;
+}
+
+.order-success[hidden] {
+  display: none !important;
+}
+
+.confirmation-badge {
+  display: inline-block;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.confirmation-heading {
+  margin-top: 1rem;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 2rem;
+}
+
+.confirmation-heading:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.confirmation-intro {
+  margin-top: 0.85rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Saved order information */
+
+.confirmation-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.confirmation-detail {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+
+.reference-detail {
+  grid-column: 1 / -1;
+}
+
+.confirmation-detail dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.confirmation-detail dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#confirmation-reference {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#confirmation-total {
+  color: var(--color-accent);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Order persistence information */
+
+.confirmation-notice {
+  padding: 1.25rem;
+  background: var(--color-soft);
+  border-left: 4px solid var(--color-ink);
+}
+
+.confirmation-notice h4 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.confirmation-notice p {
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* Confirmation navigation */
+
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.confirmation-actions .button {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 3.5rem;
+  margin-top: 0;
+}
+
+#view-saved-order {
+  font-weight: 850;
+}
+
+.order-history-access {
+  border-top: 1px solid var(--color-line);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.order-history-access p {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Highlight directly accessed saved orders */
+
+.order-history .saved-order {
+  scroll-margin-top: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.order-history .saved-order-highlight {
+  background: var(--color-white);
+  border: 3px solid var(--color-accent);
+  border-left-width: 8px;
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.order-history .saved-order-highlight::before {
+  content: "SELECTED SAVED ORDER";
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.4rem 0.65rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.order-history .saved-order:focus {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 5px;
+}
+
+#checkout-status:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+/* Review 4 mobile responsiveness */
+
+@media (width <= 760px) {
+  .checkout-result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .order-success {
+    padding: 1.25rem;
+    border-left-width: 5px;
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+
+  .confirmation-heading {
+    font-size: clamp(1.7rem, 6vw, 2.5rem);
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .confirmation-actions .button {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .order-history-access .button {
+    width: 100%;
+  }
+
+  .order-history .saved-order-highlight {
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+}
+
+@media (width <= 420px) {
+  .confirmation-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .confirmation-detail {
+    padding: 0.85rem;
+  }
+
+  .confirmation-notice {
+    padding: 1rem;
+  }
+
+  .confirmation-heading {
+    font-size: 1.7rem;
+  }
+
+  .confirmation-actions .button {
+    gap: 0.75rem;
+  }
+}
+
+/* Preserve reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-result,
+  .confirmation-heading,
+  .saved-order {
+    scroll-behavior: auto;
+  }
+}
